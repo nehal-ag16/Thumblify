@@ -1,0 +1,35 @@
+import { Route, Routes } from "react-router-dom";
+import HomePage from "./pages/HomePage";
+import Generate from "./pages/Generate";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import "./globals.css";
+import LenisScroll from "./components/LenisScroll";
+import YtPreview from "./pages/YtPreview";
+import MyGeneration from "./pages/MyGeneration";
+import Login from "./components/Login";
+import {useEffect} from "react";
+import { useLocation } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
+export default function App() {
+    const {pathname} = useLocation();
+    useEffect(()=>{
+        window.scrollTo(0, 0)
+    }, [pathname])
+    return (
+        <>
+            <Toaster/>
+            <LenisScroll />
+            <Navbar />
+            <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/generate" element={<Generate />} />
+                <Route path="/generate/:id" element={<Generate />} />
+                <Route path="/preview" element={<YtPreview />} />
+                <Route path="/my-generation" element={<MyGeneration />} />
+                <Route path="/login" element={<Login />} />
+            </Routes>
+            <Footer />
+        </>
+    );
+}
